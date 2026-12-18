@@ -40,7 +40,7 @@ Use `sha256sum onn-truehd-dtshd-v2.6.0.zip` on Linux or `Get-FileHash .\onn-true
 
 - **First installation.** Leave other audio policy or HAL replacements disabled for the initial boot. This gives the installer the expected firmware files.
 - **Existing combined module.** A recognized earlier version can be upgraded in place. The installer verifies both file contents and ownership of live overlays before reusing them.
-- **Older split SNA installation.** The installer disables the recognized `onn-plex-dtshd-sna` companion in the installed or pending module directory. This prevents two services from mounting different policies and restarting audio independently. Leave the old companion disabled.
+- **Older split SNA installation.** The installer checks `LEGACY_ID` in [policy.sh](https://github.com/mihir-io/Onn4K-TrueHD-DTS-HD-MA-enabler/blob/v2.6.0/module/policy.sh) and disables the recognized companion in the installed or pending module directory. This prevents two services from mounting different policies and restarting audio independently. Leave the old companion disabled.
 - **Separate Audio Bypass module on SNA.** If its HAL overlay is active, disable that module and reboot before updating the lossless module. Install the lossless module first and let it initialize. Re-enable a compatible Bypass version afterward if desired. An additional overlay can make a known HAL appear unfamiliar to the lossless installer.
 
 If an expected hash or ownership check fails, identify the active overlay or firmware first. Editing the accepted hashes would leave the patch operating on an unknown file layout.

@@ -40,7 +40,7 @@ fi
 
 The `disable` and `remove` markers concern module state. A generated file in the module directory proves it exists on disk. A matching entry in the audio server's mount namespace shows which path the service can open. Expect the XML on both devices and the two library overlays only on SNA in the release.
 
-For **SNA**, inspect the running vendor process as root. Compare each library's inode from `stat` with field five of its mapping. Multiple lines can represent different segments of one library.
+For **SNA**, stay in the same root shell so that `$M` still points to the module directory. Inspect the running vendor process. Compare each library's inode from `stat` with field five of its mapping. Multiple lines can represent different segments of one library.
 
 ```sh
 stat -c '%i %n' "$M/audio.primary.amlogic.so" "$M/libamladecs.so"

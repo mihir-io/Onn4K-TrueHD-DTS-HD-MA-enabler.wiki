@@ -13,6 +13,12 @@ This guide covers the [TrueHD and DTS-HD MA Magisk module, v2.6.0](https://githu
 | What happens to raw DTS-HD? | A packetizer can preserve the HD extensions in Automatic or Bypass | The release exposes a direct profile. Raw playback can still fall back to the DTS core |
 | Is a separate Bypass module required? | No | No. The release includes its own YOC startup helper |
 
+## Where to start
+
+- **Setting up a device** · Check [Installation and rollback](https://github.com/mihir-io/Onn4K-TrueHD-DTS-HD-MA-enabler/wiki/Installation-and-rollback), then choose a policy in [Format selection and PCM](https://github.com/mihir-io/Onn4K-TrueHD-DTS-HD-MA-enabler/wiki/Format-selection-and-PCM).
+- **Troubleshooting a track** · Follow [HDMI signal path](https://github.com/mihir-io/Onn4K-TrueHD-DTS-HD-MA-enabler/wiki/HDMI-signal-path) and use [Diagnostics](https://github.com/mihir-io/Onn4K-TrueHD-DTS-HD-MA-enabler/wiki/Diagnostics) to compare what was requested with what reached HDMI.
+- **Reading the code** · Start with [Firmware and boot](https://github.com/mihir-io/Onn4K-TrueHD-DTS-HD-MA-enabler/wiki/Firmware-and-boot). Follow the Dolby and DTS paths separately before rebuilding the package.
+
 ## Three questions that explain most results
 
 1. **What did the source supply?** A file can contain lossless audio while the player sends decoded PCM, a compatibility track, raw compressed frames, or an already packaged HDMI stream. Each takes a different path.
@@ -34,6 +40,20 @@ The module enables specific paths through the existing firmware. It cannot add c
 | [Diagnostics](https://github.com/mihir-io/Onn4K-TrueHD-DTS-HD-MA-enabler/wiki/Diagnostics) | Use read-only checks to locate the first point where playback diverges from the expected path. |
 | [Build and verification](https://github.com/mihir-io/Onn4K-TrueHD-DTS-HD-MA-enabler/wiki/Build-and-verification) | Build the ZIP, verify file identities, and check changes against the release. |
 | [YOC development](https://github.com/mihir-io/Onn4K-TrueHD-DTS-HD-MA-enabler/wiki/YOC-development) | Compare the separate, unreleased YOC implementation with v2.6.0. |
+
+## Terms used in the guide
+
+| Term | Meaning here |
+| --- | --- |
+| Sink | The destination whose capabilities the onn reads through HDMI |
+| EDID | Extended Display Identification Data, including the destination's audio descriptors |
+| HAL | Hardware abstraction layer, the vendor software that connects Android audio services to device outputs |
+| PCM or LPCM | Decoded audio samples. Channel count, sample rate, and bit depth describe the stream |
+| Bitstream | Compressed audio preserved for decoding at the destination |
+| Packetizer | Code that puts compressed frames into the timed transport packets expected by the next stage |
+| IEC 61937 | A family of burst formats for carrying compressed audio over a digital link |
+| MAT | Dolby Metadata-enhanced Audio Transmission, the transport associated with TrueHD on this path |
+| DTS-HD MA | DTS-HD Master Audio, the lossless DTS format discussed in the guide |
 
 ## Scope and provenance
 

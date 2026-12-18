@@ -2,7 +2,7 @@
 
 **Android chooses which encoded formats to offer. The Amlogic HAL decides how to route an opened stream.** A player makes its own choice from the outputs available to it. These decisions can agree or diverge. This chapter describes v2.6.0, with SNA-specific behavior identified explicitly.
 
-## Three settings with different number systems
+## How to read the three settings and the live HAL request
 
 | Layer | Where to look | Values relevant here |
 | --- | --- | --- |
@@ -44,7 +44,7 @@ On HDMI, the module also creates copies of the `ms12 direct`, `compress offload`
 | `14` | Dolby TrueHD |
 | `19` | Dolby MAT |
 
-A saved list is a preference, not a live capability report. After switching HDMI destinations, allow the profiles to refresh and reopen the stream. An existing track can still hold a previous route.
+The saved list records preferences. Read `aud_cap` to see what the current connection supports. After switching HDMI destinations, allow the profiles to refresh and reopen the stream. An existing track can still hold a previous route.
 
 ## Why Manual with every switch off differs from None
 

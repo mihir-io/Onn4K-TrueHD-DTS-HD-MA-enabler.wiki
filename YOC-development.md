@@ -1,6 +1,6 @@
 # YOC development · Native Automatic and MAT framing
 
-> **Unreleased engineering notes.** This page describes `v2.6.1-yoc.3` in the [YOC development snapshot](https://github.com/mihir-io/Onn4K-TrueHD-DTS-HD-MA-enabler/tree/570a321e93ef147480d1a50a43224e4df4683765/yoc). The combined v2.6.0 ZIP follows the YOC column on the [Field guide](https://github.com/mihir-io/Onn4K-TrueHD-DTS-HD-MA-enabler/wiki/Home) page. Installing that ZIP does not install the implementation below.
+> **Unreleased engineering notes.** This page describes `v2.6.1-yoc.3` in the [YOC development snapshot](https://github.com/mihir-io/Onn4K-TrueHD-DTS-HD-MA-enabler/tree/570a321e93ef147480d1a50a43224e4df4683765/yoc). The YOC column in the [device comparison](https://github.com/mihir-io/Onn4K-TrueHD-DTS-HD-MA-enabler/wiki) describes the combined v2.6.0 ZIP. Installing that ZIP does not install the implementation below.
 
 The development build targets only the onn 4K Streaming Box with device code `YOC`, product `onn_4k_gtv`, SoC `AMLS905Y4`, and the verified Android 14 `URO4.260304.092` build `16202347`. Its code lives in `yoc/` on the testing branch. The repository root retains the release implementation.
 
@@ -41,7 +41,7 @@ The code validates retained state on each write. It checks its marker, pending b
 
 ## What is shared with SNA
 
-The [YOC DTS-HD C implementation](https://github.com/mihir-io/Onn4K-TrueHD-DTS-HD-MA-enabler/blob/570a321e93ef147480d1a50a43224e4df4683765/yoc/src/dts_hd/dts_hd.c) and the [released SNA implementation](https://github.com/mihir-io/Onn4K-TrueHD-DTS-HD-MA-enabler/blob/v2.6.0/src/dts_hd/dts_hd.c) contain the same source. The firmware-specific libraries, binary deltas, and expected digests differ. Reuse the framing logic described in [DTS-HD packetization](https://github.com/mihir-io/Onn4K-TrueHD-DTS-HD-MA-enabler/wiki/DTS-HD-packetization), never a generated SNA library.
+The [YOC DTS-HD C implementation](https://github.com/mihir-io/Onn4K-TrueHD-DTS-HD-MA-enabler/blob/570a321e93ef147480d1a50a43224e4df4683765/yoc/src/dts_hd/dts_hd.c) and the [released SNA implementation](https://github.com/mihir-io/Onn4K-TrueHD-DTS-HD-MA-enabler/blob/v2.6.0/src/dts_hd/dts_hd.c) contain the same source. The firmware-specific libraries, binary deltas, and expected digests differ. The framing logic described in [DTS-HD packetization](https://github.com/mihir-io/Onn4K-TrueHD-DTS-HD-MA-enabler/wiki/DTS-HD-packetization) can be reused. Generated SNA libraries are specific to SNA.
 
 The development policy removes the fixed YOC HD declarations. It creates HDMI-specific copies of the two YOC compressed offload ports and filters their fixed Dolby profiles. The layout differs from SNA's three-port change. The one-time Manual refresh and conditional Dolby PCM channel setting follow the same principles described in [Format selection and PCM](https://github.com/mihir-io/Onn4K-TrueHD-DTS-HD-MA-enabler/wiki/Format-selection-and-PCM).
 

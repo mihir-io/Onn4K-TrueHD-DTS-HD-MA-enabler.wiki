@@ -39,7 +39,7 @@ The [C routine](https://github.com/mihir-io/Onn4K-TrueHD-DTS-HD-MA-enabler/blob/
 4. Read the extension header and length fields in the indicated short or wide layout. Each header must fit inside its extension and each extension must fit inside the access unit. Continue through consecutive extensions.
 5. Allow at most one trailing byte for the vendor wrapper's even-byte rounding. Reject unexplained extra data.
 
-The **48 kHz restriction applies to the core**. It is separate from the rendered program rate and from the HDMI carrier rate. The validation checks structure, not the marketing name of the track.
+The **48 kHz restriction applies to the core**. It is separate from the rendered program rate and from the HDMI carrier rate. The packetizer makes its decision from the frame structure.
 
 ## 3. Construct the transport burst
 

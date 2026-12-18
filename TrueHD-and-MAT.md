@@ -36,7 +36,7 @@ That result is an **intermediate**. The installer adds the DTS-HD, capability, a
 
 In v2.6.0 YOC uses the generated Android policy and the stock vendor libraries. The service waits for both MAT and DTS-HD, mounts the policy, restarts audio, and normally asks for Bypass. Android's Never setting skips that request.
 
-The release can expose TrueHD even though some ways of submitting raw TrueHD remain unreliable on this path. A player that prepares its own HDMI transport and one that supplies unframed compressed data place different demands on the firmware. A visible TrueHD choice can therefore coexist with a stalled raw stream.
+The release can expose TrueHD even though some ways of submitting raw TrueHD remain unreliable on this path. A player that prepares its own HDMI transport and one that supplies raw TrueHD access units place different demands on the firmware. A visible TrueHD choice can therefore coexist with a stalled raw stream.
 
 The [separate YOC development code](https://github.com/mihir-io/Onn4K-TrueHD-DTS-HD-MA-enabler/blob/570a321e93ef147480d1a50a43224e4df4683765/yoc/mat/yoc_mat.c) contains a software MAT packetizer for a specific direct 48 kHz input path. The released ZIP does not contain that implementation. The SNA release uses its own vendor routine regardless of work in the YOC branch.
 
