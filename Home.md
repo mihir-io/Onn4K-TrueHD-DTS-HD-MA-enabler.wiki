@@ -30,6 +30,7 @@ The module enables specific paths through the existing firmware. It cannot add c
 | [Firmware and boot](https://github.com/mihir-io/Onn4K-TrueHD-DTS-HD-MA-enabler/wiki/Firmware-and-boot) | Follow the installer, properties, bind mounts, service restart, and failure recovery. |
 | [Format selection and PCM](https://github.com/mihir-io/Onn4K-TrueHD-DTS-HD-MA-enabler/wiki/Format-selection-and-PCM) | Understand Auto, Manual, Bypass, format switches, and multichannel PCM fallback. |
 | [TrueHD and MAT](https://github.com/mihir-io/Onn4K-TrueHD-DTS-HD-MA-enabler/wiki/TrueHD-and-MAT) | See how SNA uses the vendor TrueHD path and where YOC differs. |
+| [DTS-HD packetization](https://github.com/mihir-io/Onn4K-TrueHD-DTS-HD-MA-enabler/wiki/DTS-HD-packetization) | Follow the core and extensions into an IEC 61937 burst and identify fallback cases. |
 
 ## Scope and provenance
 
