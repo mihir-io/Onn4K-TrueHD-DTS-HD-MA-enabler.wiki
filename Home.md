@@ -26,6 +26,7 @@ The module enables specific paths through the existing firmware. It cannot add c
 | Chapter | What you can do |
 | --- | --- |
 | [Installation and rollback](https://github.com/mihir-io/Onn4K-TrueHD-DTS-HD-MA-enabler/wiki/Installation-and-rollback) | Check firmware, verify the ZIP, upgrade, and return to stock audio. |
+| [HDMI signal path](https://github.com/mihir-io/Onn4K-TrueHD-DTS-HD-MA-enabler/wiki/HDMI-signal-path) | Trace a lossless track from the file to HDMI and distinguish three kinds of audio output. |
 
 ## Scope and provenance
 
