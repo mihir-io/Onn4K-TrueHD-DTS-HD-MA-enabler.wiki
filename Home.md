@@ -21,6 +21,12 @@ This guide covers the [TrueHD and DTS-HD MA Magisk module, v2.6.0](https://githu
 
 The module enables specific paths through the existing firmware. It cannot add codec support to an HDMI destination, reconstruct missing audio data, or force a player to request passthrough. Decoded multichannel PCM can be a valid result when preserving a compressed bitstream is unnecessary or impossible.
 
+## Guide to the chapters
+
+| Chapter | What you can do |
+| --- | --- |
+| [Installation and rollback](https://github.com/mihir-io/Onn4K-TrueHD-DTS-HD-MA-enabler/wiki/Installation-and-rollback) | Check firmware, verify the ZIP, upgrade, and return to stock audio. |
+
 ## Scope and provenance
 
 The [release source](https://github.com/mihir-io/Onn4K-TrueHD-DTS-HD-MA-enabler/tree/v2.6.0) is the reference for this guide. The separate [YOC development tree](https://github.com/mihir-io/Onn4K-TrueHD-DTS-HD-MA-enabler/tree/570a321e93ef147480d1a50a43224e4df4683765/yoc) contains experimental code outside the release ZIP. A feature described there does not establish support in v2.6.0.
