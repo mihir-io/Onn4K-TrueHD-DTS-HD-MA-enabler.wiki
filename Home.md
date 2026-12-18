@@ -1,1 +1,28 @@
-Welcome to the Onn4K-TrueHD-DTS-HD-MA-enabler wiki!
+# A field guide to lossless HDMI audio on onn 4K
+
+This guide covers the [TrueHD and DTS-HD MA Magisk module, v2.6.0](https://github.com/mihir-io/Onn4K-TrueHD-DTS-HD-MA-enabler/releases/tag/v2.6.0). It explains how a compressed track gets from a file to HDMI, which parts of that journey the module changes, and how to tell what actually left the box.
+
+**Start with the Android device code.** Run `adb shell getprop ro.product.device`. The same release ZIP installs two different implementations. The module ID `onn-truehd-sna` is shared by both.
+
+| Question | 2024 onn 4K Pro · SNA | onn 4K Streaming Box · YOC |
+| --- | --- | --- |
+| Which firmware? | Google TV 14, `URO4.260304.092`, build `16202347` | Same build number, distinct device fingerprint and policy |
+| What changes on boot? | Two runtime properties, an audio policy overlay, and patched copies of two vendor audio libraries | The two properties, an audio policy overlay, and a one-time request for Bypass |
+| What must HDMI advertise before the overlay loads? | At least one of PCM, MAT, or DTS-HD | **Both** MAT and DTS-HD |
+| How does TrueHD get through? | Native Automatic can select the existing TrueHD passthrough path on a capable connection | The release relies on the stock transport in Bypass. Results depend on how the stream arrives |
+| What happens to raw DTS-HD? | A packetizer can preserve the HD extensions in Automatic or Bypass | The release exposes a direct profile. Raw playback can still fall back to the DTS core |
+| Is a separate Bypass module required? | No | No. The release includes its own YOC startup helper |
+
+## Three questions that explain most results
+
+1. **What did the source supply?** A file can contain lossless audio while the player sends decoded PCM, a compatibility track, raw compressed frames, or an already packaged HDMI stream. Each takes a different path.
+2. **What did Android offer?** The connected HDMI device reports capabilities. Android combines those with its audio policy and your surround settings to decide which output profiles a player can open.
+3. **What left the box?** An open DTS-HD track proves the request reached Android. A downstream format indication and a channel check tell you what survived routing and packaging. For example, the core of a DTS-HD MA track can still produce clear surround sound after its lossless extension has been discarded.
+
+The module enables specific paths through the existing firmware. It cannot add codec support to an HDMI destination, reconstruct missing audio data, or force a player to request passthrough. Decoded multichannel PCM can be a valid result when preserving a compressed bitstream is unnecessary or impossible.
+
+## Scope and provenance
+
+The [release source](https://github.com/mihir-io/Onn4K-TrueHD-DTS-HD-MA-enabler/tree/v2.6.0) is the reference for this guide. The separate [YOC development tree](https://github.com/mihir-io/Onn4K-TrueHD-DTS-HD-MA-enabler/tree/570a321e93ef147480d1a50a43224e4df4683765/yoc) contains experimental code outside the release ZIP. A feature described there does not establish support in v2.6.0.
+
+[kushmint/ONN4k-Lossless-Audio](https://github.com/kushmint/ONN4k-Lossless-Audio) provided the starting point for this work.
