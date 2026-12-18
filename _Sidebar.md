@@ -8,5 +8,6 @@
 - [TrueHD and MAT](https://github.com/mihir-io/Onn4K-TrueHD-DTS-HD-MA-enabler/wiki/TrueHD-and-MAT)
 - [DTS-HD packetization](https://github.com/mihir-io/Onn4K-TrueHD-DTS-HD-MA-enabler/wiki/DTS-HD-packetization)
 - [Diagnostics](https://github.com/mihir-io/Onn4K-TrueHD-DTS-HD-MA-enabler/wiki/Diagnostics)
+- [Build and verification](https://github.com/mihir-io/Onn4K-TrueHD-DTS-HD-MA-enabler/wiki/Build-and-verification)
 
 [Release v2.6.0](https://github.com/mihir-io/Onn4K-TrueHD-DTS-HD-MA-enabler/releases/tag/v2.6.0) · [Source](https://github.com/mihir-io/Onn4K-TrueHD-DTS-HD-MA-enabler/tree/v2.6.0)
