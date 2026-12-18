@@ -28,6 +28,7 @@ The module enables specific paths through the existing firmware. It cannot add c
 | [Installation and rollback](https://github.com/mihir-io/Onn4K-TrueHD-DTS-HD-MA-enabler/wiki/Installation-and-rollback) | Check firmware, verify the ZIP, upgrade, and return to stock audio. |
 | [HDMI signal path](https://github.com/mihir-io/Onn4K-TrueHD-DTS-HD-MA-enabler/wiki/HDMI-signal-path) | Trace a lossless track from the file to HDMI and distinguish three kinds of audio output. |
 | [Firmware and boot](https://github.com/mihir-io/Onn4K-TrueHD-DTS-HD-MA-enabler/wiki/Firmware-and-boot) | Follow the installer, properties, bind mounts, service restart, and failure recovery. |
+| [Format selection and PCM](https://github.com/mihir-io/Onn4K-TrueHD-DTS-HD-MA-enabler/wiki/Format-selection-and-PCM) | Understand Auto, Manual, Bypass, format switches, and multichannel PCM fallback. |
 
 ## Scope and provenance
 
